@@ -1,0 +1,35 @@
+Docker Challenge Solution
+=========================
+
+1. Identified an nginx configuration typo in /entrypoint.sh:
+   /etc/nginx/nginxo2.conf
+
+   Corrected it to:
+   /etc/nginx/nginx02.conf
+
+2. Verified that all three nginx instances are running:
+   - nginx01 -> port 8001
+   - nginx02 -> port 8002
+   - nginx03 -> port 8003
+
+3. Updated HAProxy backend configuration to route traffic to:
+   - 127.0.0.1:8001
+   - 127.0.0.1:8002
+   - 127.0.0.1:8003
+
+4. Validated the HAProxy configuration using:
+   haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg
+
+5. Updated the HTTP response in /var/www/html/index.html to:
+   it works! solved by Vidit Goel
+
+6. Verified that HAProxy is listening on port 80 and is exposed
+   externally through Docker port 8080.
+
+7. Verified that all three nginx backends return HTTP 200 responses.
+
+8. Verified three consecutive requests through HAProxy successfully
+   return the expected response.
+
+The final image contains this file at:
+/solution.txt

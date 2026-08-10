@@ -1,0 +1,27 @@
+services:
+
+  challenge:
+    build:
+      context: ./challenge
+    image: hive-docker-challenge:compose
+    container_name: hive-challenge
+    ports:
+      - "8080:80"
+    depends_on:
+      - metrics-scraper
+    networks:
+      - hive-network
+
+  metrics-scraper:
+    build:
+      context: ./scraper
+    image: hive-metrics-scraper:compose
+    container_name: hive-metrics
+    expose:
+      - "9100"
+    networks:
+      - hive-network
+
+networks:
+  hive-network:
+    driver: bridge
